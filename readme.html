@@ -158,8 +158,8 @@
 
     <div class="meta-header">
         <div class="meta-left">
-            <strong>Version:</strong> 1.0.0<br>
-            <strong>Release Date:</strong> August 10, 2026<br>
+            <strong>Version:</strong> 1.0.2<br>
+            <strong>Release Date:</strong> December 10, 2026<br>
             <strong>Platform:</strong> Zen Cart 2.x<br>
             <strong>Architecture:</strong> Encapsulated Plugin, Observer-Based<br>
             <strong>Author:</strong> Leonard, ZenExpert<br>
@@ -202,14 +202,18 @@
         modifications.</p>
     <ol>
         <li>Backup your database.</li>
-        <li>Upload the <code>zx_seo_master</code> folder to your store's <code>zc_plugins</code> directory.</li>
+        <li>Upload the <code>ZxSeoMaster</code> folder to your store's <code>zc_plugins</code> directory.</li>
         <li>Navigate to your Zen Cart Admin and go to <strong>Plugins &gt; Plugin Manager</strong>.</li>
-        <li>Locate ZX SEO Master and click <strong>Install</strong>. The necessary database tables (<code>zx_seo_metadata</code>,
-            <code>zx_seo_redirects</code>, <code>zx_seo_master_globals</code>) and configuration keys will automatically
-            generate.
+        <li>Locate ZX SEO Master and click <strong>Install</strong> (or <strong>Upgrade</strong> if updating). The necessary
+            database tables (<code>zx_seo_metadata</code>, <code>zx_seo_redirects</code>, <code>zx_seo_master_globals</code>)
+            and configuration keys will automatically generate.
         </li>
         <li>Access the dashboard via <strong>Tools &gt; ZX SEO Master</strong>.</li>
     </ol>
+    <p><strong>Uninstall note:</strong> Removing the plugin via Plugin Manager deletes its configuration keys, IndexNow
+        verification file, and SEO data tables. Export or back up that data first if you need to keep it. Generated
+        storefront files such as <code>sitemap*.xml</code>, <code>llms.txt</code>, and <code>robots.txt</code> are left in
+        place.</p>
 
     <h2 id="features-usage">Features &amp; Usage <a href="#top" class="back-to-top">&uarr; top</a></h2>
 
@@ -236,7 +240,8 @@
         overriding default database tables.</p>
     <ul>
         <li><strong>Dynamic Tag Injection:</strong> Use quick-insert buttons to inject variables like <code>%PRODUCT_NAME%</code>,
-            <code>%PRODUCT_PRICE%</code>, and <code>%SITE_TAGLINE%</code> directly into your titles and descriptions.
+            <code>%PRODUCT_PRICE%</code>, <code>%CATEGORY_NAME%</code>, <code>%MANUFACTURER_NAME%</code>,
+            <code>%EZPAGE_TITLE%</code>, and <code>%SITE_TAGLINE%</code> directly into your titles and descriptions.
         </li>
         <li><strong>Live Snippet Preview:</strong> As you type or insert tags, a Google search snippet preview instantly
             renders the <em>parsed</em> data (e.g., swapping out <code>%PRODUCT_NAME%</code> for the actual product
@@ -306,6 +311,9 @@
         destinations.</p>
     <ul>
         <li>Safely strips absolute paths down to relative paths to prevent routing errors.</li>
+        <li>Matches the full request path (including query string when present). Enter the exact source URL you want to
+            redirect.
+        </li>
         <li>Includes <strong>Collision Detection</strong>: Warns the administrator and requires explicit overwrite
             confirmation if a source URL is already mapped in the database.
         </li>
@@ -336,7 +344,18 @@
     </ul>
 
     <h2 id="common-issues">Common Issues <a href="#top" class="back-to-top">&uarr; top</a></h2>
-    <p>None reported so far.</p>
+    <ul>
+        <li><strong>Sitemap / robots / llms.txt not writable:</strong> The catalog root must be writable by the web
+            server for those tools to save files.
+        </li>
+        <li><strong>IndexNow not firing:</strong> Confirm IndexNow is enabled in Settings, the API key is set, and the
+            matching <code>{key}.txt</code> verification file exists in the storefront root. Local development copies
+            that detect a local configure file skip submission on purpose.
+        </li>
+        <li><strong>Redirect not matching:</strong> Source URLs must match the request path exactly (including any query
+            string). Protocol-relative or <code>javascript:</code> targets are rejected.
+        </li>
+    </ul>
 
     <h2 id="sources-credits">Sources and Credits <a href="#top" class="back-to-top">&uarr; top</a></h2>
     <p>External libraries used in this plugin: none</p>
@@ -344,8 +363,11 @@
         improved ($10 - $30 recommended).</p>
 
     <h2 id="support">Support <a href="#top" class="back-to-top">&uarr; top</a></h2>
-    <p>This plugin comes with limited support. There is an official support thread on the public Forum, but keep in mind
-        that support is on voluntary basis so you might have to wait a while before your question gets answered.</p>
+    <p>This plugin comes with limited support. Use the official support thread on the public Forum:
+        <a href="https://www.zen-cart.com/threads/207298" target="_blank">zen-cart.com/threads/207298</a>.
+        Keep in mind that support is on a voluntary basis, so you might have to wait a while before your question gets
+        answered.</p>
+    <p>Source code and issues: <a href="https://github.com/zenexpert/zx-seo-master" target="_blank">github.com/zenexpert/zx-seo-master</a>.</p>
     <p>Please note that I don't provide support for this module via email for free. Any private support is considered
         commercial work and will be billed at my standard hourly rate.</p>
     <p>Stay up-to-date: you can always find the most recent version <a href="https://zenexpert.com/seo-master" target="_blank">here</a>.</p>

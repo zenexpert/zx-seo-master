@@ -1,0 +1,42 @@
+ZX SEO Master -- changelog
+==========================
+
+v1.0.2
+------
+Released 2026-12-10.
+
+Bug fixes
+- Sitemap URLs now use storefront links (zen_catalog_href_link) instead of admin URLs
+- Static pages are included in the sitemap again (FILENAME_* values were mishandled)
+- Custom head meta tags and footer scripts are injected on the storefront
+- IndexNow respects ZX_INDEXNOW_STATUS when disabled
+- Sitemap noindex checks are scoped by language_id
+- META_TAGS_REVIEW global is applied on the catalog
+- Manifest version aligned with the plugin folder (v1.0.2)
+- Undefined $entity_metadata notices when no entity is selected
+- IndexNow product URLs use zen_get_info_page() for non-standard product types
+
+Security / hardening
+- 301 redirect targets strip CR/LF and reject javascript:/data:/protocol-relative URLs
+- Redirect matching no longer falls back to path-without-query (avoids hijacking query variants)
+- Entity search AJAX escapes result labels (stored XSS)
+- save_globals allowlists config keys; save_llms casts category IDs
+- IndexNow cURL calls use connect/timeout limits
+
+Installer / packaging
+- New tables use InnoDB
+- Uninstall removes admin page, configuration keys, IndexNow key file, and plugin tables
+- Reinstall reuses an existing IndexNow key instead of orphaning verification files
+- English Plugin Manager / configuration language file added (lang.menu.php)
+- documentation/readme.html included with the plugin
+
+Other
+- Robots meta is emitted only when noindex or nofollow is active
+- Manufacturer and EZ-Page dynamic tags (%MANUFACTURER_NAME%, %EZPAGE_TITLE%)
+- Localized IndexNow status-toggle dialog
+- CLI sitemap generator locates renamed admin folders more reliably
+- LlmsTxtGenerator: strict types and URL sanitization
+
+v1.0.0
+------
+- Initial encapsulated release: metadata editor, redirects, sitemap, IndexNow, LLMS.txt, audits, and third-party SEO integrations

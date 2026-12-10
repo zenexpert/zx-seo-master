@@ -31,10 +31,12 @@ ZX SEO Master is a comprehensive, enterprise-grade technical on-site SEO auditin
 ZX SEO Master is built as a strict **Encapsulated Plugin** for Zen Cart 2.1.0 or newer. It utilizes reference-based observers and a self-contained directory structure, guaranteeing absolutely zero core file modifications.
 
 1. Backup your database.
-2. Upload the `zx_seo_master` folder to your store's `zc_plugins` directory.
+2. Upload the `ZxSeoMaster` folder to your store's `zc_plugins` directory.
 3. Navigate to your Zen Cart Admin and go to **Plugins > Plugin Manager**.
-4. Locate ZX SEO Master and click **Install**. The necessary database tables (`zx_seo_metadata`, `zx_seo_redirects`, `zx_seo_master_globals`) and configuration keys will automatically generate.
+4. Locate ZX SEO Master and click **Install** (or **Upgrade** if updating). The necessary database tables (`zx_seo_metadata`, `zx_seo_redirects`, `zx_seo_master_globals`) and configuration keys will automatically generate.
 5. Access the dashboard via **Tools > ZX SEO Master**.
+
+**Uninstall note:** Removing the plugin via Plugin Manager deletes its configuration keys, IndexNow verification file, and SEO data tables. Export or back up that data first if you need to keep it. Generated storefront files such as `sitemap*.xml`, `llms.txt`, and `robots.txt` are left in place.
 
 
 ## Features & Usage
@@ -48,7 +50,7 @@ Manage your storefront's overarching SEO parameters:
 
 ### Metadata Editor & Dynamic Tags
 A centralized hub to override native data. Data saved here acts as the supreme authority on your storefront, overriding default database tables.
-* **Dynamic Tag Injection:** Use quick-insert buttons to inject variables like `%PRODUCT_NAME%`, `%PRODUCT_PRICE%`, and `%SITE_TAGLINE%` directly into your titles and descriptions.
+* **Dynamic Tag Injection:** Use quick-insert buttons to inject variables like `%PRODUCT_NAME%`, `%PRODUCT_PRICE%`, `%CATEGORY_NAME%`, `%MANUFACTURER_NAME%`, `%EZPAGE_TITLE%`, and `%SITE_TAGLINE%` directly into your titles and descriptions.
 * **Live Snippet Preview:** As you type or insert tags, a Google search snippet preview instantly renders the *parsed* data (e.g., swapping out `%PRODUCT_NAME%` for the actual product name) so you can see exactly how it will appear in search results.
 * **Smart Character Counting:** The real-time character counter dynamically evaluates the length of the parsed output, not the raw tag text, giving you perfectly accurate length warnings.
 * **AJAX Entity Search:** Rapidly search for Products, Categories, EZ-Pages, and Manufacturers directly from the dashboard.
@@ -82,6 +84,7 @@ In addition to the central dashboard, ZX SEO Master injects a dynamic, slide-out
 ### 301 Redirects
 A robust URL redirection manager that intercepts broken or outdated links and passes link equity to new destinations.
 * Safely strips absolute paths down to relative paths to prevent routing errors.
+* Matches the full request path (including query string when present). Enter the exact source URL you want to redirect.
 * Includes **Collision Detection**: Warns the administrator and requires explicit overwrite confirmation if a source URL is already mapped in the database.
 * Includes pagination and a search filter for managing large redirect tables.
 
@@ -98,11 +101,18 @@ Ensure Large Language Models (like ChatGPT, Claude, and Gemini) properly index a
 
 
 ## Common Issues
-None reported so far.
+* **Sitemap / robots / llms.txt not writable:** The catalog root must be writable by the web server for those tools to save files.
+* **IndexNow not firing:** Confirm IndexNow is enabled in Settings, the API key is set, and the matching `{key}.txt` verification file exists in the storefront root. Local development copies that detect a local configure file skip submission on purpose.
+* **Redirect not matching:** Source URLs must match the request path exactly (including any query string). Protocol-relative or `javascript:` targets are rejected.
 
 
 ## Sources and Credits
 * External libraries used in this plugin: none
+
+
+## Support
+* Forum: https://www.zen-cart.com/threads/207298
+* GitHub: https://github.com/zenexpert/zx-seo-master
 
 
 ## Contributing
